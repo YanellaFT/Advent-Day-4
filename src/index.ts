@@ -15,6 +15,35 @@ const app = new App({
         }
     });
 
+    app.message('hot', async ({ message, say }) => {
+        if (
+            message.subtype === undefined ||
+            message.subtype === 'bot_message' ||
+            message.subtype === 'file_share' ||
+            message.subtype === 'thread_broadcast'
+        ) {
+            await say(`Yes, ofc it's hot. Its Florida what do you expect? :sunglasses_+1:`)
+        }
+    });
+
+    app.command('/welcome-to-miami', async ({ command, ack, respond }) => {
+        await ack();
+    
+        await respond({
+            response_type: "in_channel",
+            text: 'https://www.youtube.com/watch?v=IwBS6QGsH_4',
+        });
+    });
+
+    app.command('/new-project', async ({ command, ack, respond }) => {
+        await ack();
+    
+        await respond({
+            response_type: "in_channel",
+            text: ':siren1: SUPER COOL NEW PROJECT ALERT!!! :siren1:',
+        });
+    });
+
     await app.start(process.env.PORT || 3000);
 
     app.logger.info('Your Slack bot is running!');
