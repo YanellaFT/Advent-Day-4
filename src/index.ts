@@ -2,8 +2,6 @@ import { App } from "@slack/bolt";
 import { config } from "dotenv";
 
 config();
-console.log("Loaded Secret:", process.env.SLACK_SIGNING_SECRET ? "Found!" : "MISSING");
-
 
 const app = new App({
     token: process.env.SLACK_BOT_TOKEN!,
@@ -11,6 +9,12 @@ const app = new App({
 });
 
 (async () => {
+    app.event('member_joined_channel', async ({ event, say}) => {
+        if (event.channel === process.env.CHANNEL_ID) {
+            await say(`Welcome <@${event.user}>! This is a channel for Hack Clubbers in South Florida. We are super cool people. Feel free to introduce yourself`)
+        }
+    });
+
     await app.start(process.env.PORT || 3000);
 
     app.logger.info('Your Slack bot is running!');
